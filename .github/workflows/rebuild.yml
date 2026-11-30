@@ -36,6 +36,22 @@ jobs:
         with:
           fetch-depth: 1
 
+      # review (gutenberg-library, 2026-11-30): main is pinned ONCE, here. The compare and the preview commit both use
+      # this exact commit, so a publish or undo during a preview can't be stacked under it: the preview then fails
+      # (main moved) instead of quietly reverting what was just published.
+      - name: Pin main for this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          MAIN_SHA=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
+          echo "MAIN_SHA=$MAIN_SHA" >> "$GITHUB_ENV"
+          echo "main pinned at $MAIN_SHA"
+          if [ "${{ inputs.push_staging }}" = "true" ]; then
+            st=$(gh api "repos/${{ github.repository }}/compare/$MAIN_SHA...$GITHUB_SHA" --jq .status)
+            case "$st" in ahead|identical) ;; *) echo "::error::This draft isn't based on the current main ($st): build the preview again."; exit 1 ;; esac
+          fi
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12.10" # exactly what the PC build used
@@ -76,7 +92,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          node pipeline/tools/compare-tree.mjs "$RUNNER_TEMP/site" "${{ github.repository }}" main --ignore pipeline/,.github/,.gitattributes             --changes "$RUNNER_TEMP/changes.json" --adds pipeline/work/add_report.json | tee "$RUNNER_TEMP/compare.txt"
+          node pipeline/tools/compare-tree.mjs "$RUNNER_TEMP/site" "${{ github.repository }}" "$MAIN_SHA" --ignore pipeline/,.github/,.gitattributes             --changes "$RUNNER_TEMP/changes.json" --adds pipeline/work/add_report.json | tee "$RUNNER_TEMP/compare.txt"
 
       - name: Summary
         if: always()
@@ -113,6 +129,7 @@ jobs:
           STAGE="$RUNNER_TEMP/stage"
           git clone -q --depth 1 --filter=blob:none --no-checkout --branch main             "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$STAGE"
           cd "$STAGE"
+          if [ "$(git rev-parse HEAD)" != "$MAIN_SHA" ]; then echo "::error::main moved during this preview (a publish or undo): build the preview again."; exit 1; fi
           git config user.name "Hearth Orbital Library"
           git config user.email "hearth-orbital-library@users.noreply.github.com"
           git read-tree HEAD
