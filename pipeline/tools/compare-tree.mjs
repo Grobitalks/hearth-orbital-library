@@ -89,13 +89,15 @@ async function writeChanges() {
   // removed books keep their files on the live site (the user, 2026-11-30): they count towards the size after Publish
   const outIds = new Set(booksOut.map((b) => String(b.id)));
   const keptBytes = tree.tree.filter((e) => e.type === "blob" && outIds.has(bookOf(e.path))).reduce((a, e) => a + (e.size || 0), 0);
+  // review (gutenberg-library): Pages serves the whole repo, so the repo's own folders count too (pipeline/ is ~41 MB)
+  const repoBytes = tree.tree.filter((e) => e.type === "blob" && ignore.some((p) => e.path.startsWith(p))).reduce((a, e) => a + (e.size || 0), 0);
   const adds = addsIn && existsSync(addsIn) ? JSON.parse(readFileSync(addsIn, "utf8")) : [];
   const out = {
     base: branch, identical: same, booksIn, booksOut, shelfMoves, changedExisting, adds,
     files: { added: added.length, removed: removed.length, changed: changed.length },
-    siteBytesAfterPublish: localBytes + keptBytes,
+    siteBytesAfterPublish: localBytes + keptBytes + repoBytes,
   };
   writeFileSync(changesOut, JSON.stringify(out, null, 1));
-  console.log(`changes: ${booksIn.length} in, ${booksOut.length} out, ${shelfMoves.length} shelf moves, ${changedExisting.length} existing books changed, ${((localBytes + keptBytes) / 1e6).toFixed(1)} MB after publish`);
+  console.log(`changes: ${booksIn.length} in, ${booksOut.length} out, ${shelfMoves.length} shelf moves, ${changedExisting.length} existing books changed, ${((localBytes + keptBytes + repoBytes) / 1e6).toFixed(1)} MB after publish`);
 }
 process.exit(same ? 0 : 1);

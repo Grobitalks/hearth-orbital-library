@@ -6,8 +6,9 @@
 #   - staging isn't the commit that was reviewed (staging_sha), or main has moved since that preview was built;
 #   - an existing book's files would change (an older world has its page counts baked in), unless with_world_upload;
 #   - the site would pass 950 MB (GitHub Pages' 1 GB limit).
-# Undo: a NEW commit on top of main that puts back the site (and the book list) of an earlier main commit; .github/
-# stays as it is now. History is never rewritten.
+# Undo: a NEW commit on top of main that puts back the library (site files, book list, preview) of an earlier main
+# commit; the tools, raw data, archive and .github stay as they are now, and so do book folders added since (a world
+# uploaded since may read them). History is never rewritten.
 # `target` is for proving this workflow on a throwaway branch; the Control Room always uses main.
 name: Publish library
 
@@ -107,10 +108,26 @@ jobs:
           set -euo pipefail
           base=$(git rev-parse "origin/$TARGET")
           git merge-base --is-ancestor "$RESTORE_TO" "$base" || { echo "::error::$RESTORE_TO isn't an earlier commit of $TARGET."; exit 1; }
-          git read-tree "$RESTORE_TO"
-          # the workflows stay as they are now
-          git rm -r -q --cached .github
-          git read-tree --prefix=.github/ "$base:.github"
+          # review (gutenberg-library): only the LIBRARY goes back (site files, pipeline/decisions.json,
+          # pipeline/preview/); today's tools, raw data, archive, .github and .gitattributes stay. Book folders that
+          # are here now but not in RESTORE_TO stay too: a world uploaded since may have those books baked in.
+          git read-tree "$base"
+          python3 -I - "$RESTORE_TO" "$RUNNER_TEMP/undo_drop.txt" "$RUNNER_TEMP/undo_take.txt" <<'PY'
+          import subprocess, sys
+          TAB = chr(9)
+          git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout.splitlines()
+          library = lambda p: p == "pipeline/decisions.json" or p.startswith("pipeline/preview/") or not (p.startswith(("pipeline/", ".github/")) or p == ".gitattributes")
+          book = lambda p: p.split("/")[1] if p.startswith("b/") and p.count("/") >= 2 else None
+          old = [l for l in git("ls-tree", "-r", "--full-tree", sys.argv[1]) if library(l.split(TAB, 1)[1])]
+          old_books = {book(l.split(TAB, 1)[1]) for l in old} - {None}
+          # dropped now (and taken from RESTORE_TO below, if it has them); kept: book folders RESTORE_TO doesn't have
+          drop = [p for p in git("ls-files") if library(p) and not (book(p) and book(p) not in old_books)]
+          open(sys.argv[2], "w", newline="").write("".join(p + chr(10) for p in drop))
+          open(sys.argv[3], "w", newline="").write("".join(l + chr(10) for l in old))  # "mode type sha<TAB>path", as --index-info reads
+          print(f"undo: {len(drop)} paths replaced by {len(old)} from {sys.argv[1][:7]}")
+          PY
+          if [ -s "$RUNNER_TEMP/undo_drop.txt" ]; then git update-index --force-remove --stdin < "$RUNNER_TEMP/undo_drop.txt"; fi
+          git update-index --index-info < "$RUNNER_TEMP/undo_take.txt"
           tree=$(git write-tree)
           commit=$(git commit-tree "$tree" -p "$base" -m "Undo: the library as at $(git rev-parse --short "$RESTORE_TO")")
           git push -q origin "$commit:refs/heads/$TARGET"
