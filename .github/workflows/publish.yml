@@ -1,0 +1,117 @@
+# Publish a reviewed library preview, or undo a publish (L3, 2026-11-30). Started by the Hearth Control Room ("Publish
+# to the library" / "Undo the last publish", owner and admins only) or by hand (Actions → Publish library).
+#
+# Publish: makes the live library exactly the previewed build. The preview commit on "staging" is built on top of main
+# (rebuild.yml), so publishing is a plain fast-forward of main to it. It refuses when:
+#   - staging isn't the commit that was reviewed (staging_sha), or main has moved since that preview was built;
+#   - an existing book's files would change (an older world has its page counts baked in), unless with_world_upload;
+#   - the site would pass 950 MB (GitHub Pages' 1 GB limit).
+# Undo: a NEW commit on top of main that puts back the site (and the book list) of an earlier main commit; .github/
+# stays as it is now. History is never rewritten.
+# `target` is for proving this workflow on a throwaway branch; the Control Room always uses main.
+name: Publish library
+
+on:
+  workflow_dispatch:
+    inputs:
+      staging_sha:
+        description: "Publish: the staging commit that was reviewed"
+        type: string
+        default: ""
+      with_world_upload:
+        description: "Publish even if existing books' files change (only when this ships with a world upload)"
+        type: boolean
+        default: false
+      restore_to:
+        description: "Undo: the main commit whose library to put back (leave empty to publish)"
+        type: string
+        default: ""
+      target:
+        description: "The branch to publish to (main; another branch only to test this workflow)"
+        type: string
+        default: main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-library # never at the same time as a rebuild
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check the inputs
+        env:
+          STAGING_SHA: ${{ inputs.staging_sha }}
+          RESTORE_TO: ${{ inputs.restore_to }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          sha='^[0-9a-f]{40}$'
+          if [ -n "$RESTORE_TO" ] && [ -n "$STAGING_SHA" ]; then echo "::error::Give staging_sha (publish) or restore_to (undo), not both."; exit 1; fi
+          if [ -z "$RESTORE_TO" ] && ! [[ "$STAGING_SHA" =~ $sha ]]; then echo "::error::staging_sha must be a full commit id."; exit 1; fi
+          if [ -n "$RESTORE_TO" ] && ! [[ "$RESTORE_TO" =~ $sha ]]; then echo "::error::restore_to must be a full commit id."; exit 1; fi
+          if ! [[ "$TARGET" =~ ^[A-Za-z0-9._/-]+$ ]] || [ "$TARGET" = "staging" ]; then echo "::error::Bad target."; exit 1; fi
+
+      - name: Fetch
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          git clone -q --filter=blob:none --no-checkout "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" repo
+          cd repo
+          git config user.name "Hearth Orbital Library"
+          git config user.email "hearth-orbital-library@users.noreply.github.com"
+          git rev-parse --verify -q "origin/$TARGET" > /dev/null || { echo "::error::No branch $TARGET."; exit 1; }
+
+      - name: Publish the reviewed preview
+        if: ${{ inputs.restore_to == '' }}
+        working-directory: repo
+        env:
+          STAGING_SHA: ${{ inputs.staging_sha }}
+          TARGET: ${{ inputs.target }}
+          WITH_WORLD: ${{ inputs.with_world_upload }}
+        run: |
+          set -euo pipefail
+          head=$(git rev-parse origin/staging)
+          base=$(git rev-parse "origin/$TARGET")
+          [ "$head" = "$STAGING_SHA" ] || { echo "::error::staging is $head now, not the reviewed $STAGING_SHA. Build a new preview."; exit 1; }
+          [ "$(git rev-parse "$STAGING_SHA~1")" = "$base" ] || { echo "::error::$TARGET has moved since this preview was built. Build a new preview."; exit 1; }
+          git show "$STAGING_SHA:pipeline/preview/changes.json" > changes.json
+          python3 -I - "$WITH_WORLD" <<'PY'
+          import json, sys
+          c = json.load(open("changes.json", encoding="utf-8"))
+          bad = []
+          if c["changedExisting"] and sys.argv[1] != "true":
+              bad.append(f"{len(c['changedExisting'])} existing books' files would change (e.g. #{c['changedExisting'][0]}): an older world has their pages baked in. Publish only together with a world upload.")
+          if c["siteBytesAfterPublish"] > 950_000_000:
+              bad.append(f"the site would be {c['siteBytesAfterPublish'] / 1e6:.0f} MB (limit 950 MB).")
+          for b in bad:
+              print(f"::error::{b}")
+          print(f"{len(c['booksIn'])} books in, {len(c['booksOut'])} out (their files stay), {len(c['shelfMoves'])} shelf moves")
+          sys.exit(1 if bad else 0)
+          PY
+          git push -q origin "$STAGING_SHA:refs/heads/$TARGET"
+          echo "Published: $TARGET $base → $STAGING_SHA (fast-forward)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Undo (put an earlier library back, as a new commit)
+        if: ${{ inputs.restore_to != '' }}
+        working-directory: repo
+        env:
+          RESTORE_TO: ${{ inputs.restore_to }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          base=$(git rev-parse "origin/$TARGET")
+          git merge-base --is-ancestor "$RESTORE_TO" "$base" || { echo "::error::$RESTORE_TO isn't an earlier commit of $TARGET."; exit 1; }
+          git read-tree "$RESTORE_TO"
+          # the workflows stay as they are now
+          git rm -r -q --cached .github
+          git read-tree --prefix=.github/ "$base:.github"
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -p "$base" -m "Undo: the library as at $(git rev-parse --short "$RESTORE_TO")")
+          git push -q origin "$commit:refs/heads/$TARGET"
+          echo "Undone: $TARGET is now $commit (the library as at $RESTORE_TO)" | tee -a "$GITHUB_STEP_SUMMARY"
