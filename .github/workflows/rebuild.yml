@@ -20,8 +20,10 @@ permissions:
   contents: write # only used to push the 'staging' branch, and only when push_staging is on
 
 concurrency:
-  group: rebuild-library
-  cancel-in-progress: false
+  # previews (the Control Room's "Build a preview"): a newer one cancels an older one still running, so an older
+  # preview can never finish last and overwrite staging (review, 2026-11-30). Plain rebuilds queue as before.
+  group: ${{ inputs.push_staging && 'library-preview' || 'library-rebuild' }}
+  cancel-in-progress: ${{ inputs.push_staging == true }}
 
 jobs:
   rebuild:
@@ -138,7 +140,10 @@ jobs:
           # the book list this preview was built from (the Control Room's `draft` branch): Publish brings it to main
           # together with the site, so main's book list never runs ahead of main's site (review)
           cp "$GITHUB_WORKSPACE/pipeline/decisions.json" "$RUNNER_TEMP/prev/pipeline/decisions.json"
-          git --work-tree="$RUNNER_TEMP/prev" add --ignore-removal pipeline/preview/changes.json pipeline/decisions.json
+          # which draft commit this preview was built from: the Control Room counts a preview only if it's the one it
+          # asked for (review: two quick previews must never be mixed up)
+          printf '{"draft": "%s", "run": "%s"}' "$GITHUB_SHA" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/prev/pipeline/preview/source.json"
+          git --work-tree="$RUNNER_TEMP/prev" add --ignore-removal pipeline/preview/changes.json pipeline/preview/source.json pipeline/decisions.json
           git commit -q -m "Preview ${{ github.run_id }} (from main $(git rev-parse --short HEAD))"
           git push -q --force origin HEAD:refs/heads/staging
           echo "staging = $(git rev-parse HEAD) (parent: main $(git rev-parse HEAD~1))" | tee -a "$GITHUB_STEP_SUMMARY"

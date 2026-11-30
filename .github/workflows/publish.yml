@@ -36,7 +36,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: rebuild-library # never at the same time as a rebuild
+  group: library-publish # one at a time (previews have their own group: a preview never changes main)
   cancel-in-progress: false
 
 jobs:
