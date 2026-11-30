@@ -66,13 +66,13 @@ jobs:
       - name: Build the site
         run: bash pipeline/tools/ci_build.sh "$RUNNER_TEMP/site"
 
-      - name: Compare with main (pipeline/ and .github/ left out)
+      - name: Compare with main (pipeline/, .github/ and .gitattributes left out)
         id: compare
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          node pipeline/tools/compare-tree.mjs "$RUNNER_TEMP/site" "${{ github.repository }}" main --ignore pipeline/,.github/ | tee "$RUNNER_TEMP/compare.txt"
+          node pipeline/tools/compare-tree.mjs "$RUNNER_TEMP/site" "${{ github.repository }}" main --ignore pipeline/,.github/,.gitattributes | tee "$RUNNER_TEMP/compare.txt"
 
       - name: Summary
         if: always()
