@@ -156,6 +156,7 @@ def main(src, decisions_path, out_dir, target=1500):
     tos_ids = decisions.get("ids", {})
     max_bytes = decisions.get("max_book_bytes", 3_000_000)
     selected, excluded, flagged = [], [], []
+    removed_slots = 0  # L3: books an admin removed keep their place in the 1,500
     seen = {}
     add_scores(data)
     data.sort(key=lambda r: -r["score"])
@@ -164,12 +165,18 @@ def main(src, decisions_path, out_dir, target=1500):
             continue
         if not r["rights"].startswith("Public domain in the USA"):
             continue
-        if len(selected) >= target:
+        if len(selected) + removed_slots >= target:
             break
         if not r["has_txt"]:
             excluded.append({**brief(r), "rule": "no_text", "why": "no plain-text UTF-8 file"})
             continue
         kind, why = classify(r, tos_ids)
+        if kind == "removed":
+            # L3 (2026-11-30): removed from the Control Room. It keeps its slot: added books come on top of the 1,500
+            # and a removal never pulls an unseen book in.
+            excluded.append({**brief(r), "rule": "removed", "why": why})
+            removed_slots += 1
+            continue
         if kind in ("review_sex", "review_hate"):
             excluded.append({**brief(r), "rule": kind, "why": why + " -- NEEDS A HUMAN LOOK (add to decisions.json)"})
             continue
@@ -195,7 +202,57 @@ def main(src, decisions_path, out_dir, target=1500):
         selected.append({**brief(r), "shelf": decisions.get("shelf_override", {}).get(str(r["id"]), ""),
                          "subjects": r["subjects"], "shelves": r["shelves"], "locc": r["locc"],
                          "authors": r["authors"]})
+    # L3 (2026-11-30): books added by Gutenberg number, on top of the walk's selection, with the walk's own rules
+    # (checked by the gutenberg-library session). A refusal is never silent: it's in add_refused.json and SELECTION.md.
+    add_refused = []
+    by_id = {r["id"]: r for r in data}
+    chosen = {b["id"] for b in selected}
+    for raw_id in decisions.get("add", []):
+        i = int(raw_id)
+        r = by_id.get(i)
+
+        def refuse(why):
+            add_refused.append({"id": i, "title": r["title"] if r else "", "why": why})
+            base = brief(r) if r else {"id": i, "title": "", "author": "", "downloads": 0, "score": 0, "size": 0}
+            excluded.append({**base, "rule": "add_refused", "why": why})
+
+        if r is None:
+            refuse("not in the catalogue snapshot: needs an Update catalogue run")
+            continue
+        if i in chosen:
+            continue  # already in the library
+        if r["type"] != "Text" or r["lang"] != ["en"]:
+            refuse("not an English text")
+            continue
+        if not r["rights"].startswith("Public domain in the USA"):
+            refuse("not public domain in the USA")
+            continue
+        if not r["has_txt"]:
+            refuse("no plain-text UTF-8 file")
+            continue
+        kind, why = classify(r, tos_ids)
+        if kind == "flag":
+            if tos_ids[str(i)].get("default", "include") != "include":
+                refuse(f"flagged and left out: {why}")
+                continue
+        elif kind != "ok":
+            refuse(f"{kind}: {why}" if why else kind)
+            continue
+        if r["txt_size"] > decisions.get("hard_max_bytes", 4_000_000) and str(i) not in decisions.get("big_ok", []):
+            refuse(f"text is {r['txt_size'] / 1e6:.1f} MB (hard cap {decisions.get('hard_max_bytes', 4_000_000) / 1e6:.1f} MB)")
+            continue
+        key = (norm_title(r["title"]), first_author(r))
+        if key in seen:
+            refuse(f"another edition is already in (#{seen[key]})")
+            continue
+        seen[key] = r["id"]
+        chosen.add(i)
+        selected.append({**brief(r), "shelf": decisions.get("shelf_override", {}).get(str(r["id"]), ""),
+                         "subjects": r["subjects"], "shelves": r["shelves"], "locc": r["locc"],
+                         "authors": r["authors"], "added": True})
     os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "add_refused.json"), "w", encoding="utf-8") as fh:
+        json.dump(add_refused, fh, ensure_ascii=False, indent=0)
     for name, obj in (("selection.json", selected), ("excluded.json", excluded), ("flagged.json", flagged)):
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as fh:
             json.dump(obj, fh, ensure_ascii=False, indent=0)

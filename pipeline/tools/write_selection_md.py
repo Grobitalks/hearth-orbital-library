@@ -21,6 +21,8 @@ RULES = [
     ("duplicate", "Duplicates (another edition or translation is in)"),
     ("too_big", "Too big for the budget"),
     ("no_text", "No plain-text file"),
+    ("removed", "Removed by an admin (Control Room)"),
+    ("add_refused", "Added by number, but refused (the reason says why)"),
 ]
 
 
@@ -42,7 +44,7 @@ def main(work, dec_path, cat_path, out):
     w("# Hearth Orbital Library: book selection")
     w("")
     w("Staged by the gutenberg_library session for the main session's review. **Nothing here is final until main says so.** "
-      "Flags (section 3) are listed with the default the build uses now; flip any of them in `tools/make_decisions.py` "
+      "Flags (section 3) are listed with the default the build uses now; flip any of them in `pipeline/decisions.json` "
       "and re-run `tools/rebuild.sh` (selection, processing, catalog).")
     w("")
     w(f"- **Selected: {len(sel)} books** (raw text {sum(x['size'] for x in sel) / 1e6:.0f} MB before cleaning)."
@@ -100,7 +102,7 @@ def main(work, dec_path, cat_path, out):
     w("## 3. Flags for the main session (borderline classics with dated content)")
     w("")
     w("Decided by the main session with the user on 2026-11-14 (the last column). \"Include\" books are in the 1,500 and "
-      "hosted; \"exclude\" books are not hosted. Any line can still be flipped in `tools/make_decisions.py`.")
+      "hosted; \"exclude\" books are not hosted. Any line can still be flipped in `pipeline/decisions.json`.")
     w("")
     w("| id | title | author | downloads | why it's flagged | my recommendation | **main's decision** |")
     w("|---|---|---|---|---|---|---|")
@@ -125,8 +127,8 @@ def main(work, dec_path, cat_path, out):
     w("### Readable non-fiction that the story focus leaves out (could be opted in)")
     w("")
     w("The most-read books excluded only as non-literature or political/legal: memoirs, philosophy, scripture, travel and "
-      "history people do read for pleasure. To add any, give it `put(\"ok\", ...)` in `tools/make_decisions.py` and rebuild "
-      "(each one pushes the 1,500th book out).")
+      "history people do read for pleasure. To add any, add it by number from the Control Room (or put its id in \"add\" in `pipeline/decisions.json`) "
+      "and rebuild; added books come on top of the 1,500.")
     w("")
     w("| id | title | author | downloads | rule |")
     w("|---|---|---|---|---|")
