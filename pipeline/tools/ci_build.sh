@@ -2,13 +2,13 @@
 # The library build for GitHub Actions (L2 staging, 2026-11-30). The same steps as tools/rebuild.sh, in the same
 # order with the same scripts, plus fetching any book text that isn't in raw/texts yet (harvest.py: one request at a
 # time, 2 s apart, resumable). Writes the site into $1 (default ../site_out). Inside pipeline/ it writes only what
-# rebuild.sh does there too (decisions.json regenerated, work/, raw/texts); the published site comes only from $1.
+# rebuild.sh does there too (work/, raw/texts); the published site comes only from $1.
 #   run from pipeline/:  bash tools/ci_build.sh <out_dir>
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT="${1:-../site_out}"
 mkdir -p work raw/texts "$OUT"
-python -I tools/make_decisions.py decisions.json
+# decisions.json is the source of truth (L3, 2026-11-30); make_decisions.py is archived in pipeline/archive/
 python -I tools/select_books.py raw/rdf_catalog.json decisions.json work
 # texts the selection needs that aren't here yet (the cache, or the seed from the PC, normally has them all)
 python -I - <<'PY'

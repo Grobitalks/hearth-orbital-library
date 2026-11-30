@@ -5,7 +5,7 @@
 #   python -I tools/harvest.py <ids.txt> raw/texts   first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-python -I tools/make_decisions.py decisions.json
+# decisions.json is the source of truth (L3, 2026-11-30); make_decisions.py is archived in pipeline/archive/
 python -I tools/select_books.py raw/rdf_catalog.json decisions.json work
 python -I tools/process_books.py work/selection.json raw/texts site
 python -I tools/site_files.py site
