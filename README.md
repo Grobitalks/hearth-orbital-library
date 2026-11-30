@@ -1,6 +1,6 @@
 # Hearth Orbital Library
 
-A reading copy of 1,500 public-domain books, split into small plain-text page files so that a VRChat world can load and
+A reading copy of 1,501 public-domain books, split into small plain-text page files so that a VRChat world can load and
 show them with VRChat's string loader. It's a non-commercial project.
 
 ## Where the texts come from
@@ -23,4 +23,4 @@ outside the United States, check your local laws before you use these texts.
   lines (`<page>\t<label>`). Each later record is one page, about 1,500 to 1,900 characters, in TextMesh Pro rich text (only
   `<i>` and `<b>`). There are 80 pages in a chunk, so page `p` is in chunk `p / 80`.
 
-1,500 books, 7,316 chunk files.
+1,501 books, 7,320 chunk files.
