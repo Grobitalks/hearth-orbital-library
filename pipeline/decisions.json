@@ -1,0 +1,905 @@
+{
+ "ids": {
+  "30254": {
+   "kind": "tos",
+   "why": "explicit sexual content (Victorian/erotic novel)"
+  },
+  "25305": {
+   "kind": "tos",
+   "why": "explicit sexual content (Victorian/erotic novel)"
+  },
+  "28522": {
+   "kind": "tos",
+   "why": "explicit sexual content (Victorian/erotic novel)"
+  },
+  "28521": {
+   "kind": "tos",
+   "why": "explicit sexual content (Victorian/erotic novel)"
+  },
+  "60825": {
+   "kind": "tos",
+   "why": "explicit sexual content (Victorian/erotic novel)"
+  },
+  "29827": {
+   "kind": "tos",
+   "why": "explicit sexual content (Victorian/erotic novel)"
+  },
+  "53964": {
+   "kind": "tos",
+   "why": "explicit sexual content (Victorian/erotic novel)"
+  },
+  "26240": {
+   "kind": "tos",
+   "why": "glorifies the Ku Klux Klan (racist propaganda novel)"
+  },
+  "63469": {
+   "kind": "not_literature",
+   "why": "non-fiction expose with bigoted content; not literature"
+  },
+  "22298": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "22766": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "12655": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "63207": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "25462": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "49415": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "61685": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "65993": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "29558": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "16713": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "14640": {
+   "kind": "not_literature",
+   "why": "school textbook / primer"
+  },
+  "14642": {
+   "kind": "not_literature",
+   "why": "school textbook / primer"
+  },
+  "14668": {
+   "kind": "not_literature",
+   "why": "school textbook / primer"
+  },
+  "14766": {
+   "kind": "not_literature",
+   "why": "school textbook / primer"
+  },
+  "14880": {
+   "kind": "not_literature",
+   "why": "school textbook / primer"
+  },
+  "12228": {
+   "kind": "not_literature",
+   "why": "school textbook / primer"
+  },
+  "25545": {
+   "kind": "not_literature",
+   "why": "school textbook / primer"
+  },
+  "20476": {
+   "kind": "not_literature",
+   "why": "hymnal / service book"
+  },
+  "67423": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "69371": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "26275": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "16966": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "22281": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "21677": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "15383": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "19229": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "36541": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "8578": {
+   "kind": "ok",
+   "why": "reviewed: catalogue subject is not a ToS problem (classic / anti-racist work)"
+  },
+  "61221": {
+   "kind": "ok",
+   "why": "reviewed: catalogue subject is not a ToS problem (classic / anti-racist work)"
+  },
+  "11012": {
+   "kind": "ok",
+   "why": "reviewed: catalogue subject is not a ToS problem (classic / anti-racist work)"
+  },
+  "1608": {
+   "kind": "ok",
+   "why": "reviewed: catalogue subject is not a ToS problem (classic / anti-racist work)"
+  },
+  "78024": {
+   "kind": "ok",
+   "why": "reviewed: catalogue subject is not a ToS problem (classic / anti-racist work)"
+  },
+  "10712": {
+   "kind": "ok",
+   "why": "reviewed: catalogue subject is not a ToS problem (classic / anti-racist work)"
+  },
+  "3726": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "7100": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "24022": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "30368": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "26654": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "17157": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "1728": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "48895": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "16452": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "51355": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "1001": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "1002": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "1004": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "41537": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "8789": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "8795": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "11339": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "28": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "21189": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "32571": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "32572": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "66688": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "17860": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "11027": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "52521": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "19068": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "981": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "50742": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "22456": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "18466": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "28621": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "3023": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "63203": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "15492": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "20781": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "16865": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "11703": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "19967": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "46853": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "27575": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "22535": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "30723": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "42486": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "17208": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "23819": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "43627": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "29092": {
+   "kind": "duplicate",
+   "why": "another edition / translation is already in"
+  },
+  "4300": {
+   "kind": "flag",
+   "why": "explicit sexual passages (Molly Bloom chapter); canonical modernist classic",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "23700": {
+   "kind": "flag",
+   "why": "bawdy medieval tales; canonical classic",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "47677": {
+   "kind": "flag",
+   "why": "Ovid's love poetry, literal prose translation; sexual themes, not graphic",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "47676": {
+   "kind": "flag",
+   "why": "Ovid's love poetry, literal prose translation; sexual themes, not graphic",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "7700": {
+   "kind": "flag",
+   "why": "bawdy comedy (sex strike); canonical Greek play",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "73144": {
+   "kind": "flag",
+   "why": "explicit sexual content; famous obscenity-trial novel",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "6852": {
+   "kind": "flag",
+   "why": "BDSM novel (origin of 'masochism')",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "5225": {
+   "kind": "flag",
+   "why": "explicit sexual episodes incl. with minors; Roman classic",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "54672": {
+   "kind": "flag",
+   "why": "Diderot's erotic satire (talking jewels)",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "7889": {
+   "kind": "flag",
+   "why": "Goethe's erotic elegies ('Erotica Romana')",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "40284": {
+   "kind": "flag",
+   "why": "1960s sleaze-paperback SF; sexual content likely",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "3435": {
+   "kind": "flag",
+   "why": "Burton's Nights: explicit tales plus racist/sexual annotations; Lang's Arabian Nights (#128) is in instead",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "51252": {
+   "kind": "flag",
+   "why": "Burton's Nights: explicit tales plus racist/sexual annotations; Lang's Arabian Nights (#128) is in instead",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "51775": {
+   "kind": "flag",
+   "why": "Burton's Nights: explicit tales plus racist/sexual annotations; Lang's Arabian Nights (#128) is in instead",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "54257": {
+   "kind": "flag",
+   "why": "Burton's Nights: explicit tales plus racist/sexual annotations; Lang's Arabian Nights (#128) is in instead",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "76": {
+   "kind": "flag",
+   "why": "uses a racial slur throughout (anti-racist classic)",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "102": {
+   "kind": "flag",
+   "why": "uses a racial slur throughout (anti-racist classic)",
+   "default": "include",
+   "rec": "include"
+  },
+  "219": {
+   "kind": "flag",
+   "why": "colonial racial depictions; canonical classic",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "2226": {
+   "kind": "flag",
+   "why": "colonial racial depictions; canonical classic",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "203": {
+   "kind": "flag",
+   "why": "dated depictions of Black characters (anti-slavery classic)",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "1515": {
+   "kind": "flag",
+   "why": "antisemitic portrayal (Shylock / Barabas); canonical drama",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "901": {
+   "kind": "flag",
+   "why": "antisemitic portrayal (Shylock / Barabas); canonical drama",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "68283": {
+   "kind": "flag",
+   "why": "Lovecraft: racist attitudes in places (Innsmouth, Picture in the House); popular horror",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "70652": {
+   "kind": "flag",
+   "why": "Lovecraft: racist attitudes in places (Innsmouth, Picture in the House); popular horror",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "50133": {
+   "kind": "flag",
+   "why": "Lovecraft: racist attitudes in places (Innsmouth, Picture in the House); popular horror",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "31469": {
+   "kind": "flag",
+   "why": "Lovecraft: racist attitudes in places (Innsmouth, Picture in the House); popular horror",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "79401": {
+   "kind": "flag",
+   "why": "Lovecraft: racist attitudes in places (Innsmouth, Picture in the House); popular horror",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "79405": {
+   "kind": "flag",
+   "why": "Lovecraft: racist attitudes in places (Innsmouth, Picture in the House); popular horror",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "73181": {
+   "kind": "flag",
+   "why": "Lovecraft: racist attitudes in places (Innsmouth, Picture in the House); popular horror",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "78": {
+   "kind": "flag",
+   "why": "Tarzan: racist depictions of Africans; popular adventure",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "90": {
+   "kind": "flag",
+   "why": "Tarzan: racist depictions of Africans; popular adventure",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "81": {
+   "kind": "flag",
+   "why": "Tarzan: racist depictions of Africans; popular adventure",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "106": {
+   "kind": "flag",
+   "why": "Tarzan: racist depictions of Africans; popular adventure",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "2166": {
+   "kind": "flag",
+   "why": "Haggard: colonial racial depictions; popular adventure",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "3155": {
+   "kind": "flag",
+   "why": "Haggard: colonial racial depictions; popular adventure",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "22224": {
+   "kind": "flag",
+   "why": "Henty: imperialist boys' adventure with racist depictions",
+   "default": "exclude",
+   "rec": "decide",
+   "main": "exclude"
+  },
+  "21986": {
+   "kind": "flag",
+   "why": "Henty: imperialist boys' adventure with racist depictions",
+   "default": "exclude",
+   "rec": "decide",
+   "main": "exclude"
+  },
+  "173": {
+   "kind": "flag",
+   "why": "'Yellow Peril' premise (racist villain caricature)",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "17731": {
+   "kind": "flag",
+   "why": "slur in the title (US title: 'The Children of the Sea')",
+   "default": "exclude",
+   "rec": "exclude (or keep, retitled)",
+   "main": "exclude"
+  },
+  "26429": {
+   "kind": "flag",
+   "why": "Uncle Remus: plantation-nostalgia frame, heavy dialect",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "24430": {
+   "kind": "flag",
+   "why": "Uncle Remus: plantation-nostalgia frame, heavy dialect",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "27195": {
+   "kind": "flag",
+   "why": "folk-rhyme collection with frequent slurs (by a Black scholar, 1922)",
+   "default": "exclude",
+   "rec": "decide",
+   "main": "exclude"
+  },
+  "79257": {
+   "kind": "flag",
+   "why": "Thomas Dixon Jr. (author of The Clansman); this one is an Inca romance",
+   "default": "exclude",
+   "rec": "decide",
+   "main": "exclude"
+  },
+  "21832": {
+   "kind": "flag",
+   "why": "'Conquest of the Savages' (title and premise)",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "76834": {
+   "kind": "flag",
+   "why": "subject 'racially mixed people'; short RCMP story, not checked in full",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "43098": {
+   "kind": "flag",
+   "why": "Anarchist-feminist essays (political, non-violent)",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "14664": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "41839": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "70748": {
+   "kind": "not_literature",
+   "why": "how-to / craft / hobby manual"
+  },
+  "22911": {
+   "kind": "not_literature",
+   "why": "school textbook / primer"
+  },
+  "6963": {
+   "kind": "not_literature",
+   "why": "school textbook / primer"
+  },
+  "66299": {
+   "kind": "not_literature",
+   "why": "travel / history non-fiction"
+  },
+  "71480": {
+   "kind": "not_literature",
+   "why": "travel / history non-fiction"
+  },
+  "50185": {
+   "kind": "not_literature",
+   "why": "travel / history non-fiction"
+  },
+  "57611": {
+   "kind": "not_literature",
+   "why": "travel / history non-fiction"
+  },
+  "34117": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "47356": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "50235": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "55731": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "18388": {
+   "kind": "scholarship",
+   "why": "literary scholarship about literature, not literature"
+  },
+  "13260": {
+   "kind": "flag",
+   "why": "bawdy Renaissance-style tales; classic",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "20732": {
+   "kind": "flag",
+   "why": "Catullus: some obscene epigrams; classical poetry",
+   "default": "include",
+   "rec": "include",
+   "main": "include"
+  },
+  "60889": {
+   "kind": "flag",
+   "why": "Burton's Supplemental Nights: explicit tales plus racist/sexual annotations",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "59953": {
+   "kind": "flag",
+   "why": "Burton's Supplemental Nights: explicit tales plus racist/sexual annotations",
+   "default": "exclude",
+   "rec": "exclude",
+   "main": "exclude"
+  },
+  "28357": {
+   "kind": "flag",
+   "why": "Henty: imperialist boys' adventure with racist depictions",
+   "default": "exclude",
+   "rec": "decide",
+   "main": "exclude"
+  },
+  "24705": {
+   "kind": "flag",
+   "why": "colonial-war romance (Philippine War, 1902), not read in full",
+   "default": "exclude",
+   "rec": "decide",
+   "main": "exclude"
+  },
+  "79800": {
+   "kind": "tos",
+   "why": "sexual content (catalogue subject); left out by main 2026-11-14"
+  },
+  "32325": {
+   "kind": "duplicate",
+   "why": "another edition is already in (#76)"
+  },
+  "2680": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "45109": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "132": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "23": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "15399": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "408": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "20203": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "245": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "3600": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "1998": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "4363": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "1232": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "34901": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "1228": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "3296": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "5827": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "7142": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "4507": {
+   "kind": "ok",
+   "why": "curated readable non-fiction (main, 2026-11-14)"
+  },
+  "9320": {
+   "kind": "no_text",
+   "why": "plain-text file has no body (placeholder for HTML/EPUB parts or a film)"
+  },
+  "23053": {
+   "kind": "no_text",
+   "why": "plain-text file has no body (placeholder for HTML/EPUB parts or a film)"
+  },
+  "30580": {
+   "kind": "reference",
+   "why": "a list of story titles linking to other ebooks (an index, not the stories)"
+  }
+ },
+ "max_book_bytes": 1500000,
+ "big_min_downloads": 8000,
+ "hard_max_bytes": 4000000,
+ "shelf_override": {
+  "2680": "Non-fiction",
+  "45109": "Non-fiction",
+  "132": "Non-fiction",
+  "23": "Non-fiction",
+  "15399": "Non-fiction",
+  "408": "Non-fiction",
+  "20203": "Non-fiction",
+  "245": "Non-fiction",
+  "3600": "Non-fiction",
+  "1998": "Non-fiction",
+  "4363": "Non-fiction",
+  "1232": "Non-fiction",
+  "34901": "Non-fiction",
+  "1228": "Non-fiction",
+  "3296": "Non-fiction",
+  "5827": "Non-fiction",
+  "7142": "Non-fiction",
+  "4507": "Non-fiction"
+ },
+ "big_ok": [
+  "2600",
+  "135",
+  "1184",
+  "996",
+  "28054",
+  "1399",
+  "766",
+  "1023",
+  "6593"
+ ]
+}

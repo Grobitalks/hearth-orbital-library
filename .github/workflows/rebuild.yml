@@ -1,0 +1,109 @@
+# Rebuild the library site from pipeline/ (L2 staging, 2026-11-30). NOT live: prepared for review, not pushed.
+# Started by hand (Actions → Rebuild library → Run workflow) or later by the Control Room (repository_dispatch).
+# It never writes to main. It builds the site, compares it file by file with main (pipeline/ and .github/ left out),
+# and, only when asked, pushes the result to the "staging" branch for a look. Switching main is a separate, later step.
+name: Rebuild library
+
+on:
+  workflow_dispatch:
+    inputs:
+      push_staging:
+        description: "Also push the built site to the 'staging' branch"
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [rebuild]
+  # The first runs happen from the 'pipeline-setup' branch, before anything is on main: GitHub only offers "Run
+  # workflow" for workflows on the default branch, and main (the live site) isn't touched until the switch-over.
+  push:
+    branches: [pipeline-setup]
+
+permissions:
+  contents: write # only used to push the 'staging' branch, and only when push_staging is on
+
+concurrency:
+  group: rebuild-library
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340 # a first run without the text cache fetches ~1,500 books, 2 s apart
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10" # exactly what the PC build used
+
+      # The book texts as downloaded, kept between runs. A new key every run, restored from the newest: the cache always
+      # saves the latest set (an exact key hit wouldn't save texts fetched in that run). GitHub drops a cache unused for
+      # 7 days; the seed step below then refills it from the release.
+      - name: Restore the book texts
+        uses: actions/cache@v4
+        with:
+          path: pipeline/raw/texts
+          key: gutenberg-texts-v1-${{ github.run_id }}
+          restore-keys: gutenberg-texts-v1-
+
+      # First run only: start from the PC's own downloads (a release asset the user uploads once), so the texts are
+      # byte-identical to the ones today's site was built from. Without it, everything is fetched fresh from the
+      # mirror, and books Gutenberg has updated since 2026-11-14 would come out different.
+      - name: Seed the texts from the PC's copy (if the cache is empty)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(ls -A pipeline/raw/texts 2>/dev/null)" ]; then
+            mkdir -p pipeline/raw/texts
+            if gh release download raw-texts-seed -p 'raw-texts.tar.gz' -D /tmp 2>/dev/null; then
+              tar -xzf /tmp/raw-texts.tar.gz -C pipeline/raw/texts
+              echo "Seeded $(ls pipeline/raw/texts | wc -l) texts from the release."
+            else
+              echo "No seed release: texts will be fetched from the mirror (2 s apart)."
+            fi
+          fi
+
+      - name: Build the site
+        run: bash pipeline/tools/ci_build.sh "$RUNNER_TEMP/site"
+
+      - name: Compare with main (pipeline/ and .github/ left out)
+        id: compare
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node pipeline/tools/compare-tree.mjs "$RUNNER_TEMP/site" "${{ github.repository }}" main --ignore pipeline/,.github/ | tee "$RUNNER_TEMP/compare.txt"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Library rebuild"
+            echo '```'
+            tail -n 60 "$RUNNER_TEMP/compare.txt" 2>/dev/null || echo "no comparison"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the selection report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selection-and-compare
+          path: |
+            pipeline/work/SELECTION.md
+            ${{ runner.temp }}/compare.txt
+          if-no-files-found: ignore
+
+      - name: Push the built site to 'staging' (only when asked)
+        if: ${{ inputs.push_staging || github.event_name == 'push' }}
+        working-directory: ${{ runner.temp }}/site
+        run: |
+          git init -q -b staging
+          git config user.name "Hearth Orbital Library"
+          git config user.email "hearth-orbital-library@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Rebuild ${{ github.run_id }} (staging)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" staging

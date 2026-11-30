@@ -1,0 +1,2 @@
+# The library repo holds byte-exact site files and CRLF sources: git must never convert line endings.
+* -text
