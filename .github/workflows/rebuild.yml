@@ -27,7 +27,8 @@ concurrency:
 
 jobs:
   rebuild:
-    runs-on: ubuntu-latest
+    # pinned: ubuntu-latest moved to 26.04, where setup-python has no 3.12.10 (first run, 2026-11-30)
+    runs-on: ubuntu-24.04
     timeout-minutes: 340 # a first run without the text cache fetches ~1,500 books, 2 s apart
     steps:
       - name: Check out main
