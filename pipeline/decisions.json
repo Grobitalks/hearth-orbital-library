@@ -866,6 +866,10 @@
   "30580": {
    "kind": "reference",
    "why": "a list of story titles linking to other ebooks (an index, not the stories)"
+  },
+  "26420": {
+   "kind": "removed",
+   "why": "test removal"
   }
  },
  "max_book_bytes": 1500000,
@@ -889,7 +893,8 @@
   "3296": "Non-fiction",
   "5827": "Non-fiction",
   "7142": "Non-fiction",
-  "4507": "Non-fiction"
+  "4507": "Non-fiction",
+  "1342": "Non-fiction"
  },
  "big_ok": [
   "2600",
@@ -901,5 +906,12 @@
   "766",
   "1023",
   "6593"
+ ],
+ "add": [
+  107,
+  1059,
+  99999,
+  30254,
+  1342
  ]
 }
